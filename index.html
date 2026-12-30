@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027</title>
+<meta name="description" content="2027'nin her günü bir kutucuk. Günü işaretle, çabanı puanla, zinciri kırma.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div>
+      <h1 id="stat">2027</h1>
+      <p id="sub"></p>
+    </div>
+    <button type="button" class="plain" id="backup-open">Yedek</button>
+  </header>
+
+  <main class="year" id="year"><div class="digits" id="digits" role="group" aria-label="2027, her kutucuk bir gün"></div></main>
+
+  <div class="months" id="months"></div>
+
+  <button type="button" class="cta" id="cta"><span id="cta-day"></span><span>Günü aç</span></button>
+
+  <section class="sheet" id="sheet" aria-labelledby="day-name" tabindex="-1">
+    <div class="day">
+      <div class="head">
+        <div class="when">
+          <button type="button" class="step" id="prev" aria-label="Önceki gün">‹</button>
+          <h2 id="day-name"></h2>
+          <button type="button" class="step" id="next" aria-label="Sonraki gün">›</button>
+          <button type="button" class="plain shut" id="close">Kapat</button>
+        </div>
+        <button type="button" class="mark" id="mark" aria-pressed="false"></button>
+      </div>
+      <fieldset><legend><span>Psikolojik sağlık</span><output id="mental-out"></output></legend><div class="score" data-k="mental"></div></fieldset>
+      <fieldset><legend><span>Fiziksel sağlık</span><output id="physical-out"></output></legend><div class="score" data-k="physical"></div></fieldset>
+      <div class="nums">
+        <div><label for="pages">Okunan sayfa</label><div class="box"><input id="pages" type="number" min="0" max="9999" inputmode="numeric" placeholder="0"></div></div>
+        <div><label for="hours">Ekran süresi</label><div class="box"><input id="hours" type="number" min="0" max="24" inputmode="numeric" placeholder="0"><span>sa</span><input id="minutes" type="number" min="0" max="59" inputmode="numeric" placeholder="0" aria-label="Ekran süresi, dakika"><span>dk</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="tip" id="tip" hidden>
+    <h2>Ana ekranına ekle</h2>
+    <p id="tip-text"></p>
+    <div><button type="button" class="solid" id="tip-install" hidden>Ana ekrana ekle</button><button type="button" class="soft" id="tip-close">Daha sonra</button></div>
+  </aside>
+
+  <p class="warn" id="warn" role="alert" hidden></p>
+</div>
+
+<dialog id="backup" aria-labelledby="backup-title">
+  <h2 id="backup-title">Yedek</h2>
+  <p>Girdiklerin yalnızca bu cihazda durur. Ara sıra yedek al, telefonun değişirse buradan geri yükle.</p>
+  <p id="backup-last"></p>
+  <div id="backup-main">
+    <button type="button" class="solid" id="backup-save">Yedeği kaydet</button>
+    <button type="button" class="soft" id="backup-pick">Yedekten geri yükle</button>
+    <input type="file" id="backup-file" accept=".json,application/json,text/plain" hidden>
+  </div>
+  <div id="backup-confirm" hidden>
+    <p id="backup-question"></p>
+    <button type="button" class="solid" id="backup-yes">Geri yükle</button>
+    <button type="button" class="soft" id="backup-no">Vazgeç</button>
+  </div>
+  <p id="backup-msg" role="status"></p>
+  <button type="button" class="plain" id="backup-close">Kapat</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
